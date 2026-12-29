@@ -1,0 +1,41 @@
+classDiagram
+  class Policy {
+    models
+    limits
+    overrides
+    issuer
+    load(path)
+  }
+  class Model {
+    tier
+    apis
+    permits(roles)
+  }
+  class Limits {
+    requests_per_day
+    requests_per_minute
+    max_output_tokens
+    output_tokens_per_day
+    parallel
+  }
+  class Gateway {
+    authenticate(token)
+    dispatch(request)
+    forward(request,body,api,route)
+  }
+  class Store {
+    issue(user,roles,ttl)
+    revoke(kid)
+    lookup(token)
+    reserve(user,limit,cost)
+  }
+  class Actor {
+    user
+    roles
+  }
+  Policy *-- Model
+  Policy *-- Limits
+  Gateway --> Policy
+  Gateway --> Store
+  Gateway ..> Actor
+  Store ..> Actor

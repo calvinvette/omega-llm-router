@@ -1,0 +1,50 @@
+{
+  "cloud_enabled": false,
+  "limits": {
+    "requests_per_minute": 20,
+    "requests_per_day": 300,
+    "output_tokens_per_day": 250000,
+    "max_output_tokens": 4096,
+    "parallel": 2
+  },
+  "models": {
+    "omega-local": {
+      "tier": "local",
+      "base_url": "http://127.0.0.1:11434/v1",
+      "model": "qwen2.5-coder:1.5b",
+      "apis": [
+        "chat/completions"
+      ]
+    },
+    "omega-openai": {
+      "tier": "cloud",
+      "base_url": "https://api.openai.com/v1",
+      "model": "gpt-5-mini",
+      "apis": [
+        "responses",
+        "chat/completions"
+      ],
+      "key_file": "openai.key"
+    },
+    "omega-anthropic": {
+      "tier": "cloud",
+      "base_url": "https://api.anthropic.com/v1",
+      "model": "replace-with-approved-model",
+      "apis": [
+        "messages"
+      ],
+      "key_file": "anthropic.key"
+    },
+    "qwen3.6-35b-a3b": {
+      "tier": "local",
+      "base_url": "http://127.0.0.1:18480/v1",
+      "model": "qwen3.6-35b-a3b",
+      "apis": [
+        "responses",
+        "messages",
+        "chat/completions"
+      ],
+      "compatibility": "ninfer"
+    }
+  }
+}

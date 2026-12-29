@@ -1,0 +1,9 @@
+flowchart TB
+  Dev[Omega DevContainer] -->|HTTPS| Gateway[Omega LLM Router]
+  Tool[Other API clients] -->|HTTPS| Gateway
+  Ops[Operator CLI] -->|Issue or revoke| Store[(SQLite)]
+  Private[Policy and secret files] -->|Read at startup| Gateway
+  Gateway -->|Token introspection| Id[Omega Identity]
+  Gateway -->|Key lookup and reservations| Store
+  Gateway -->|Loopback or TLS| Local[Local endpoint]
+  Gateway -.->|Explicit cloud enablement and entitlement| Cloud[HTTPS provider]

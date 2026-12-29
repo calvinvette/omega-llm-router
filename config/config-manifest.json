@@ -1,0 +1,65 @@
+{
+  "ENGINE": {
+    "description": "OCI container engine",
+    "default": "podman",
+    "example": "docker",
+    "source": "Choose an executable on PATH.",
+    "pattern": "(?:docker|podman)",
+    "required": true,
+    "sensitive": false
+  },
+  "IMAGE": {
+    "description": "Local image tag",
+    "default": "localhost/omega-llm-router:dev",
+    "example": "localhost/omega-llm-router:test",
+    "source": "Choose a local OCI image name.",
+    "pattern": "[a-z0-9][a-z0-9._/-]*(?::[A-Za-z0-9_.-]+)?",
+    "required": true,
+    "sensitive": false
+  },
+  "OMEGA_ROUTER_HOME": {
+    "description": "Directory containing private/ and state/",
+    "default": "~/.config/omega-llm-router",
+    "example": "/srv/omega-router",
+    "source": "Use a dedicated private directory outside the repository.",
+    "pattern": "(?:~/|/)[a-zA-Z0-9._/-]+",
+    "required": true,
+    "sensitive": false
+  },
+  "OMEGA_ROUTER_BIND": {
+    "description": "Gateway listener address",
+    "default": "127.0.0.1",
+    "example": "0.0.0.0",
+    "source": "Use a local address or a TLS-protected interface.",
+    "pattern": "(?:localhost|[0-9.:a-fA-F]+)",
+    "required": true,
+    "sensitive": false
+  },
+  "OMEGA_ROUTER_PORT": {
+    "description": "Gateway TCP port",
+    "default": "8446",
+    "example": "9443",
+    "source": "Use an unoccupied port in the range 1 through 65535.",
+    "pattern": "[1-9][0-9]{0,4}",
+    "required": true,
+    "sensitive": false
+  },
+  "TLS_CERT_FILE": {
+    "description": "External certificate chain path",
+    "default": "",
+    "example": "/run/tls/fullchain.pem",
+    "source": "Obtain the full chain from the host certificate manager.",
+    "pattern": "/[a-zA-Z0-9._/-]+",
+    "required": false,
+    "sensitive": false
+  },
+  "TLS_KEY_FILE": {
+    "description": "External key path only",
+    "default": "",
+    "example": "/run/tls/privkey.pem",
+    "source": "Use a matching read-only host file. Never enter key material.",
+    "pattern": "/[a-zA-Z0-9._/-]+",
+    "required": false,
+    "sensitive": false
+  }
+}
