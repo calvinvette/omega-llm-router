@@ -1,0 +1,16 @@
+sequenceDiagram
+  actor Operator
+  participant CLI
+  participant File as Private file
+  participant Store as SQLite
+  participant Gateway
+  Operator->>CLI: Issue for UUID, roles and duration
+  CLI->>File: Create exclusively with mode 0600
+  CLI->>Store: Insert digest, ID, UUID, roles and expiry
+  CLI->>File: Write key and flush
+  CLI-->>Operator: Print credential ID only
+  Gateway->>Store: Lookup before every request
+  Operator->>CLI: Revoke credential ID
+  CLI->>Store: Delete row
+  Gateway->>Store: Check following request
+  Store-->>Gateway: No active key

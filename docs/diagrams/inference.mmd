@@ -1,0 +1,21 @@
+sequenceDiagram
+  participant Client
+  participant Gateway
+  participant DB as SQLite
+  participant Backend as Approved upstream
+  Client->>Gateway: Authenticated POST
+  Gateway->>Gateway: Check alias, role, API, extras and limits
+  alt Invalid or forbidden
+    Gateway-->>Client: 400 or 403
+  else Eligible
+    Gateway->>DB: Reserve one request and output ceiling
+    DB-->>Gateway: Accepted or wait interval
+    alt Over quota
+      Gateway-->>Client: 429 with Retry-After
+    else Reserved
+      Gateway->>Backend: Substitute model and provider credential
+      Backend-->>Gateway: JSON, SSE or failure
+      Gateway-->>Client: Relay bounded response or generic error
+      Gateway->>Gateway: Release concurrent slot, retain reservation
+    end
+  end

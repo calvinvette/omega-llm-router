@@ -1,0 +1,19 @@
+sequenceDiagram
+  participant Client
+  participant Router
+  participant Store as SQLite
+  participant Identity as Keycloak
+  Client->>Router: GET /v1/models
+  alt Service key
+    Router->>Store: Look up digest and expiration
+    Store-->>Router: UUID and assigned roles if valid
+  else Identity token
+    Router->>Identity: Introspect for confidential audience
+    Identity-->>Router: Active claims or rejection
+    Router->>Router: Verify issuer, client, audience, expiry and UUID
+  end
+  alt No valid actor
+    Router-->>Client: 401 or 503 if unavailable
+  else Valid
+    Router-->>Client: Allowed aliases and API limits
+  end
